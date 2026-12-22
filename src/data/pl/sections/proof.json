@@ -1,0 +1,23 @@
+{
+  "title": "Dwoje gospodarzy, sześć pokoi, jeden stół śniadaniowy",
+  "description": "Ewa i Tomasz sami prowadzą Pine. Podpowiedzą, który szlak pasuje do pogody, gdzie zaparkować zimą i czego warto spróbować w Karpaczu.",
+  "image": {
+    "alt": "Gospodarze przy wejściu do pensjonatu",
+    "placeholder": "Gospodarze przy wejściu",
+    "src": "/images/demo/hosts.webp"
+  },
+  "stats": [
+    {
+      "value": "6",
+      "label": "pokoi z widokiem na góry"
+    },
+    {
+      "value": "8:00",
+      "label": "śniadania od lokalnych wytwórców"
+    },
+    {
+      "value": "15 min",
+      "label": "spacerem do Świątyni Wang"
+    }
+  ]
+}

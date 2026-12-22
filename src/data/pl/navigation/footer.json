@@ -1,0 +1,97 @@
+{
+  "about": "Drewniany pensjonat z sześcioma pokojami w Karpaczu, 15 minut spacerem od Świątyni Wang. Śniadania od lokalnych wytwórców, a czerwony szlak na Śnieżkę zaczyna się przy naszej bramie.",
+  "contactTitle": "Kontakt",
+  "copyrightText": "Wszelkie prawa zastrzeżone.",
+  "attribution": {
+    "label": "Stworzone przez WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Stworzone przez",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Szybkie linki i dokumenty",
+    "legalDocs": "Dokumenty prawne"
+  },
+  "columns": [
+    {
+      "title": "Pokoje",
+      "links": [
+        {
+          "label": "Pokój dwuosobowy",
+          "href": "/rooms/double-room/"
+        },
+        {
+          "label": "Pokój rodzinny",
+          "href": "/rooms/family-room/"
+        },
+        {
+          "label": "Pokój twin",
+          "href": "/rooms/twin-room/"
+        }
+      ]
+    },
+    {
+      "title": "Pine Pensjonat",
+      "links": [
+        {
+          "label": "O nas",
+          "href": "/about/"
+        },
+        {
+          "label": "Okolica",
+          "href": "/area/"
+        },
+        {
+          "label": "Kontakt",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Prawne",
+      "links": [
+        {
+          "label": "Polityka prywatności",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Regulamin",
+          "href": "/terms/"
+        },
+        {
+          "label": "Polityka cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "label": "Polityka prywatności",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Regulamin",
+      "href": "/terms/"
+    },
+    {
+      "label": "Polityka cookies",
+      "href": "/cookies/"
+    }
+  ],
+  "newsletter": {
+    "title": "Bądź z nami w kontakcie",
+    "description": "Krótkie wiadomości od nas kilka razy w roku. Bez spamu.",
+    "placeholder": "Twój adres e-mail",
+    "consent": "Akceptuję politykę prywatności."
+  },
+  "promo": {
+    "tagline": "Karpacz, Karkonosze",
+    "title": "Zaplanuj pobyt",
+    "description": "Zapytaj o dostępność i cenę pobytu.",
+    "ctaLabel": "Zapytaj o pobyt",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/demo/hero.webp",
+    "imageAlt": "Drewniany pensjonat w górach"
+  }
+}

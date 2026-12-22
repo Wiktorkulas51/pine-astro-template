@@ -1,0 +1,131 @@
+{
+  "title": "Find your dates",
+  "description": "Choose a room and tap your arrival and departure on the calendar. Booked nights are crossed out, and the price for the whole stay, breakfast included, updates as you go.",
+  "currency": "PLN",
+  "minimumNights": 2,
+  "rooms": [
+    {
+      "id": "double",
+      "name": "Double room",
+      "pricePerNight": 240,
+      "maxGuests": 2,
+      "booked": [
+        { "from": "2026-11-13", "to": "2026-11-15" },
+        { "from": "2026-11-27", "to": "2026-11-29" },
+        { "from": "2026-12-23", "to": "2026-12-27" },
+        { "from": "2026-12-30", "to": "2027-01-02" },
+        { "from": "2027-01-15", "to": "2027-01-18" },
+        { "from": "2027-02-05", "to": "2027-02-08" },
+        { "from": "2027-02-12", "to": "2027-02-15" },
+        { "from": "2027-07-10", "to": "2027-07-20" },
+        { "from": "2027-08-01", "to": "2027-08-14" }
+      ]
+    },
+    {
+      "id": "family",
+      "name": "Family room",
+      "pricePerNight": 390,
+      "maxGuests": 3,
+      "booked": [
+        { "from": "2026-11-20", "to": "2026-11-22" },
+        { "from": "2026-12-24", "to": "2027-01-02" },
+        { "from": "2027-01-29", "to": "2027-02-07" },
+        { "from": "2027-02-19", "to": "2027-02-21" },
+        { "from": "2027-07-01", "to": "2027-07-31" }
+      ]
+    },
+    {
+      "id": "twin",
+      "name": "Twin room",
+      "pricePerNight": 260,
+      "maxGuests": 2,
+      "booked": [
+        { "from": "2026-11-07", "to": "2026-11-09" },
+        { "from": "2026-11-14", "to": "2026-11-16" },
+        { "from": "2026-12-27", "to": "2026-12-31" },
+        { "from": "2027-01-08", "to": "2027-01-10" },
+        { "from": "2027-01-22", "to": "2027-01-24" },
+        { "from": "2027-08-05", "to": "2027-08-12" }
+      ]
+    },
+    {
+      "id": "balcony",
+      "name": "Balcony room",
+      "pricePerNight": 300,
+      "maxGuests": 2,
+      "booked": [
+        { "from": "2026-11-08", "to": "2026-11-10" },
+        { "from": "2026-11-21", "to": "2026-11-23" },
+        { "from": "2026-12-04", "to": "2026-12-06" },
+        { "from": "2026-12-19", "to": "2027-01-03" },
+        { "from": "2027-02-12", "to": "2027-02-16" },
+        { "from": "2027-07-15", "to": "2027-07-25" }
+      ]
+    },
+    {
+      "id": "attic",
+      "name": "Attic room",
+      "pricePerNight": 270,
+      "maxGuests": 2,
+      "booked": [
+        { "from": "2026-11-28", "to": "2026-11-30" },
+        { "from": "2026-12-11", "to": "2026-12-13" },
+        { "from": "2026-12-28", "to": "2027-01-01" },
+        { "from": "2027-01-15", "to": "2027-01-17" },
+        { "from": "2027-03-05", "to": "2027-03-07" }
+      ]
+    },
+    {
+      "id": "suite",
+      "name": "Suite",
+      "pricePerNight": 420,
+      "maxGuests": 2,
+      "booked": [
+        { "from": "2026-11-14", "to": "2026-11-16" },
+        { "from": "2026-12-24", "to": "2026-12-26" },
+        { "from": "2026-12-31", "to": "2027-01-02" },
+        { "from": "2027-02-13", "to": "2027-02-15" },
+        { "from": "2027-05-01", "to": "2027-05-03" },
+        { "from": "2027-08-08", "to": "2027-08-15" }
+      ]
+    }
+  ],
+  "seasons": [
+    { "name": "Summer season", "months": [7, 8], "multiplier": 1.2 },
+    { "name": "Winter season", "months": [12, 1, 2], "multiplier": 1.2 }
+  ],
+  "guestOptions": ["1 guest", "2 guests", "3 guests", "4 guests"],
+  "nightForms": { "one": "night", "few": "nights", "many": "nights", "other": "nights" },
+  "labels": {
+    "room": "Room",
+    "guests": "Guests",
+    "calendar": "Availability calendar",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "available": "Available",
+    "booked": "Booked",
+    "yourStay": "Your stay",
+    "arrival": "Arrival",
+    "departure": "Departure",
+    "notSet": "Choose a date",
+    "perNight": "per night",
+    "seasonRate": "{season}, +20% on {nights}",
+    "breakfast": "Breakfast for every guest included",
+    "total": "Total for your stay",
+    "keyboardHint": "Use the arrow keys to move between days and Enter to choose."
+  },
+  "status": {
+    "pickArrival": "Choose your arrival date.",
+    "pickDeparture": "Now choose your departure date.",
+    "tooShort": "The minimum stay is {nights}.",
+    "booked": "Your dates include a booked night. Try other dates or another room.",
+    "tooManyGuests": "This room sleeps up to {guests}. Choose a larger room, or ask us about two rooms.",
+    "ready": "{nights}, ready to send."
+  },
+  "cta": {
+    "label": "Send an enquiry",
+    "href": "/contact/"
+  },
+  "ctaNote": "No payment now. We confirm availability within one working day.",
+  "enquiryMessage": "Hello, I would like to book the {room} from {arrival} to {departure} ({nights}) for {guests}. Calculated price: {total}."
+}

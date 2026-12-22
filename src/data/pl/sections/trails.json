@@ -1,0 +1,74 @@
+{
+  "title": "Szlaki spod naszej bramy",
+  "description": "Cztery znakowane trasy zaczynają się kilka minut od domu, od wieczornego spaceru do wodospadu po cały dzień na Śnieżce.",
+  "seasonsLabel": "Pora roku",
+  "seasons": [
+    {
+      "name": "Lato",
+      "note": "Łąki na grzbiecie, zimny potok po marszu i długie wieczory na tarasie.",
+      "images": [
+        {
+          "src": "/images/demo/summer-meadow.webp",
+          "alt": "Turyści na górskiej ścieżce wśród letnich łąk",
+          "placeholder": "Turyści na górskiej ścieżce wśród letnich łąk"
+        },
+        {
+          "src": "/images/demo/summer-stream.webp",
+          "alt": "Górski potok wśród skał i świerków",
+          "placeholder": "Górski potok wśród skał i świerków"
+        }
+      ]
+    },
+    {
+      "name": "Zima",
+      "note": "Stoki Kopy 600 m od nas, zaśnieżone leśne szlaki nad Karpaczem i ciepła suszarnia na buty.",
+      "images": [
+        {
+          "src": "/images/demo/winter-trail.webp",
+          "alt": "Turyści na zaśnieżonym leśnym szlaku",
+          "placeholder": "Turyści na zaśnieżonym leśnym szlaku"
+        },
+        {
+          "src": "/images/demo/winter-ski.webp",
+          "alt": "Narciarze na stoku z widokiem na Karkonosze",
+          "placeholder": "Narciarze na stoku z widokiem na Karkonosze"
+        }
+      ]
+    }
+  ],
+  "trails": [
+    {
+      "name": "Śnieżka przez Kocioł Łomniczki",
+      "trail": "red",
+      "time": "3 h 10 min",
+      "distance": "9,5 km",
+      "level": "Wymagający"
+    },
+    {
+      "name": "Świątynia Wang i Karpacz Górny",
+      "trail": "blue",
+      "time": "15 min",
+      "distance": "1 km",
+      "level": "Łatwy"
+    },
+    {
+      "name": "Dziki Wodospad na Łomnicy",
+      "trail": "yellow",
+      "time": "25 min",
+      "distance": "1,8 km",
+      "level": "Łatwy"
+    },
+    {
+      "name": "Schronisko Strzecha Akademicka",
+      "trail": "green",
+      "time": "1 h 40 min",
+      "distance": "4,5 km",
+      "level": "Średni"
+    }
+  ],
+  "labels": {
+    "time": "Czas przejścia",
+    "distance": "Dystans",
+    "level": "Trudność"
+  }
+}

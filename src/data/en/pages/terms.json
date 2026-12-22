@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "title": "Terms of Service",
+    "description": "Terms of use for the Pine Pensjonat website."
+  },
+  "label": "Terms",
+  "tagline": "Legal",
+  "title": "Terms of Service",
+  "lead": "The main rules for booking and staying at Pine.",
+  "sections": [
+    {
+      "heading": "Booking",
+      "body": "Availability and the total price are confirmed by phone or email. The minimum stay is two nights."
+    },
+    {
+      "heading": "Arrival and departure",
+      "body": "Check in from 15:00, check out by 11:00. Please tell us in advance about a late arrival."
+    },
+    {
+      "heading": "Contact",
+      "body": "Send questions about your stay to kontakt@pinepensjonat.pl or call us."
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+---
+// Why: a guest choosing a mountain stay asks "how close are the trails and is it free on my dates".
+// The hero answers both: a tall photo of the house next to a trail signpost with walking times,
+// and the date fields right under the signs, so checking availability is the first action.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import RatingStars from '@components/ui/atoms/RatingStars.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { hero } = getContent(getLocale(Astro));
+const { booking } = hero;
+---
+
+<section class="home-hero">
+  <Container width="frame">
+    <div class="home-hero__frame">
+      <ImageSlot class="home-hero__media" {...hero.image} loading="eager">
+        <p class="home-hero__rating">
+          <RatingStars />
+          <span><strong>{hero.rating.score}</strong> {hero.rating.label}</span>
+        </p>
+        <p class="home-hero__note">{hero.imageNote}</p>
+      </ImageSlot>
+
+      <div class="home-hero__panel">
+        <div class="home-hero__copy">
+          <Heading level={1} variant="hero" class="home-hero__title">{hero.title}</Heading>
+          <Text variant="lead" class="home-hero__lead">{hero.description}</Text>
+        </div>
+
+        <ul class="home-hero__signpost" aria-label={hero.imageNote}>
+          {hero.signs.map((sign) => (
+            <li class="trail-sign">
+              <span class:list={['trail-mark', `trail-mark--${sign.trail}`]} aria-hidden="true"></span>
+              <span class="trail-sign__destination">{sign.destination}</span>
+              <span class="trail-sign__time">{sign.time}</span>
+            </li>
+          ))}
+        </ul>
+
+        <form class="home-hero__booking" action={hero.primaryCta.href} method="get">
+          <label class="home-hero__field">
+            <span>{booking.arrival}</span>
+            <input type="date" name="arrival" required />
+          </label>
+          <label class="home-hero__field">
+            <span>{booking.departure}</span>
+            <input type="date" name="departure" required />
+          </label>
+          <label class="home-hero__field">
+            <span>{booking.guests}</span>
+            <select name="guests">
+              {booking.guestOptions.map((option, index) => (
+                <option value={index + 1} selected={index === 1}>{option}</option>
+              ))}
+            </select>
+          </label>
+          <button type="submit" class="home-hero__submit">
+            {hero.primaryCta.label}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <p class="home-hero__booking-note">
+            <span>{booking.note}</span>
+            <a href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style is:global>
+  .home-hero {
+    padding-top: calc(var(--site-header-height, 5.75rem) + 0.75rem);
+    padding-bottom: 0.5rem;
+  }
+  .home-hero__frame {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .home-hero__media {
+    aspect-ratio: 4 / 4.2;
+    border-radius: var(--ui-radius-xl);
+  }
+  .home-hero__media > img { object-position: 50% 40%; }
+  .home-hero__rating,
+  .home-hero__note {
+    position: absolute;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--ui-radius-md);
+    background: var(--color-surface);
+    color: var(--ui-text-on-light);
+    font-size: 0.875rem;
+    box-shadow: var(--ui-elevation-soft);
+  }
+  .home-hero__rating {
+    top: 1rem;
+    left: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .home-hero__rating strong { font-weight: 700; }
+  .home-hero__note {
+    right: 1rem;
+    bottom: 1rem;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .home-hero__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
+  }
+  .home-hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .home-hero__title {
+    max-width: 12ch;
+    color: var(--color-on-primary);
+    font-weight: 500;
+    font-size: clamp(2.75rem, 1.6rem + 4.2vw, 5.5rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .home-hero__lead {
+    max-width: 42ch;
+    text-wrap: pretty;
+    color: color-mix(in oklab, var(--color-on-primary) 80%, transparent);
+  }
+
+  /* Signpost: boards hang on a pole and point to their destination like PTTK signs. */
+  .home-hero__signpost {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    max-width: 30rem;
+    margin: 0;
+    padding: 0 0 0 1.25rem;
+    list-style: none;
+  }
+  .home-hero__signpost::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -0.75rem;
+    bottom: -0.75rem;
+    width: 0.5rem;
+    border-radius: 0.25rem;
+    background: color-mix(in oklab, var(--color-brand-accent) 45%, var(--color-brand-primary));
+  }
+  .trail-sign {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3rem;
+    padding: 0.5rem 2.1rem 0.5rem 0.75rem;
+    border-radius: 0.375rem 0 0 0.375rem;
+    background: var(--color-brand-light);
+    color: var(--color-brand-dark);
+    clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 0 100%);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .trail-sign__destination {
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .trail-sign__time {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  /* Pointing at a sign swings it towards its destination and enlarges the trail mark, like checking
+     which colour to follow. Hover only, no motion on load or scroll (DESIGN_RULES). */
+  .trail-sign {
+    transition: translate 0.45s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s ease;
+  }
+  .trail-sign .trail-mark {
+    transition: scale 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .trail-sign:hover {
+    translate: 0.5rem 0;
+    background: var(--color-surface);
+  }
+  .trail-sign:hover .trail-mark {
+    scale: 1.2;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trail-sign,
+    .trail-sign .trail-mark { transition: none; }
+    .trail-sign:hover { translate: none; }
+    .trail-sign:hover .trail-mark { scale: none; }
+  }
+
+  .home-hero__booking {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: auto;
+    padding: 0.5rem;
+    border-radius: var(--ui-radius-lg);
+    background: var(--color-surface);
+    color: var(--ui-text-on-light);
+  }
+  .home-hero__field {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--ui-radius-md);
+    background: var(--color-surface-container-low);
+    cursor: pointer;
+  }
+  .home-hero__field:nth-of-type(3) { grid-column: 1 / -1; }
+  .home-hero__field { padding-inline: 0.7rem; }
+  .home-hero__field input[type='date'] { font-size: 0.875rem; }
+  .home-hero__field > span {
+    font-size: 0.8125rem;
+    color: var(--color-on-surface-variant);
+  }
+  .home-hero__field input,
+  .home-hero__field select {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ui-text-on-light);
+    font-size: 0.9375rem;
+    accent-color: var(--color-brand-primary);
+  }
+  .home-hero__field:focus-within {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: -2px;
+  }
+  .home-hero__field input:focus,
+  .home-hero__field select:focus { outline: none; }
+  .home-hero__submit {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    background: var(--color-trail-red);
+    color: var(--color-trail-white);
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .home-hero__submit svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .home-hero__submit:hover { background: color-mix(in oklab, var(--color-trail-red) 86%, var(--color-brand-dark)); }
+  .home-hero__submit:hover svg { transform: translateX(0.25rem); }
+  .home-hero__submit:focus-visible {
+    outline: 3px solid var(--color-brand-accent);
+    outline-offset: 2px;
+  }
+  .home-hero__booking-note {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0.25rem 0.5rem 0.35rem;
+    font-size: 0.875rem;
+    color: var(--color-on-surface-variant);
+  }
+  .home-hero__booking-note a {
+    color: var(--ui-text-on-light);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .home-hero__booking-note a:hover { color: var(--color-trail-red); }
+
+  @media (min-width: 40rem) {
+    .home-hero__booking { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.35fr) minmax(0, 0.8fr); }
+    .home-hero__field:nth-of-type(3) { grid-column: auto; }
+    .home-hero__field { padding-inline: 0.85rem; }
+    .home-hero__field input[type='date'] { font-size: 0.9375rem; }
+  }
+  @media (min-width: 64rem) {
+    .home-hero__frame {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+      min-height: clamp(40rem, calc(100svh - var(--site-header-height, 5.75rem) - 1.5rem), 50rem);
+    }
+    .home-hero__media { aspect-ratio: auto; }
+  }
+</style>

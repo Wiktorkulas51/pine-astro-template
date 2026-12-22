@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Contact | Pine Pensjonat Karpacz",
+    "description": "Tell us your dates and number of guests. We will reply with availability."
+  },
+  "label": "Contact",
+  "heroImage": {
+    "src": "/images/demo/hero.webp",
+    "alt": "Mountain guesthouse"
+  },
+  "contactCard": {
+    "title": "Talk to us directly",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Opening hours",
+    "address": "Address"
+  },
+  "tagline": "Contact",
+  "title": "Plan your stay in Karpacz",
+  "lead": "Tell us your dates and number of guests. We will reply with availability.",
+  "sections": [
+    {
+      "heading": "What to include",
+      "body": "Your arrival and departure dates, the number of guests and the room you prefer. Mention a diet or a late arrival and we will plan for it."
+    },
+    {
+      "heading": "Getting here",
+      "body": "Pine is on Leśna Street in Karpacz, 720 m above sea level, with free parking for guests. Check-in is from 15:00 and check-out by 11:00."
+    }
+  ]
+}

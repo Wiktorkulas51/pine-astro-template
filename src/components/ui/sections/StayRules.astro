@@ -1,0 +1,95 @@
+---
+// Why: brief card 8. Check-in times, parking and pets are the questions that otherwise arrive by
+// phone the day before, so they sit on the home page in the same ruled list language as the trails.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { stayRules } = getContent(getLocale(Astro));
+---
+
+<Section class="stay-rules">
+  <Container>
+    <div class="stay-rules__grid">
+      <div class="stay-rules__intro">
+        <Heading level={2} variant="section-title">{stayRules.title}</Heading>
+        <Text variant="lead" class="ui-text-on-light-subtle">{stayRules.description}</Text>
+        <Button href={stayRules.cta.href} variant="outline" size="lg" class="self-start">{stayRules.cta.label}</Button>
+      </div>
+      <dl class="stay-rules__list">
+        {stayRules.rules.map((rule) => (
+          <div class="stay-rules__rule">
+            <dt>
+              <span class="trail-mark" aria-hidden="true"></span>
+              {rule.label}
+            </dt>
+            <dd class="stay-rules__value">{rule.value}</dd>
+            <dd class="stay-rules__detail">{rule.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </Container>
+</Section>
+
+<style is:global>
+  .stay-rules__grid {
+    display: grid;
+    gap: 2rem;
+  }
+  .stay-rules__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 34rem;
+  }
+  .stay-rules__list {
+    display: grid;
+    margin: 0;
+    padding: 0.5rem clamp(1rem, 0.5rem + 2vw, 2rem);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-surface);
+  }
+  .stay-rules__rule {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 1.5rem;
+    padding: 1.25rem 0;
+  }
+  .stay-rules__rule + .stay-rules__rule { border-top: 1px solid var(--color-outline-variant); }
+  .stay-rules__rule dt {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+  }
+  .stay-rules__value {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    text-align: right;
+  }
+  .stay-rules__detail {
+    grid-column: 1 / -1;
+    margin: 0 0 0 2.25rem;
+    max-width: 36rem;
+    color: var(--color-on-surface-variant);
+  }
+  /* Same answer to the pointer as the trail list: the mark gets a ring in its colour. Hover only. */
+  .stay-rules__rule .trail-mark { transition: box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
+  .stay-rules__rule:hover .trail-mark {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-brand-dark) 18%, transparent), 0 0 0 0.35rem color-mix(in oklab, var(--trail-color) 30%, transparent);
+  }
+  @media (min-width: 64rem) {
+    .stay-rules__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 3vw, 4.5rem); }
+    .stay-rules__intro { position: sticky; top: 7rem; align-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stay-rules__rule .trail-mark { transition: none; }
+  }
+</style>

@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Family room | Pine Pensjonat Karpacz",
+    "description": "A 28 m² family room for three in Karpacz, with a double bed, a sofa bed, a private bathroom and breakfast included."
+  },
+  "label": "Family room",
+  "heroImage": {
+    "src": "/images/demo/room-family.webp",
+    "alt": "Family room with a double bed and a sofa bed",
+    "note": "28 m²"
+  },
+  "tagline": "Family room",
+  "title": "Family room",
+  "lead": "Space for a family of three, with a double bed, a sofa bed and room for all the bags.",
+  "sections": [
+    {
+      "heading": "Space",
+      "body": "28 m² for up to three guests. A double bed and a sofa bed mean a child can sleep in the same room."
+    },
+    {
+      "heading": "Amenities",
+      "body": "Private bathroom with a bath and a shower, towels, Wi-Fi, a cot on request and board games for rainy afternoons."
+    },
+    {
+      "heading": "Price",
+      "body": "From 390 PLN per night for three, breakfast included. The minimum stay is two nights."
+    }
+  ],
+  "cta": {
+    "label": "Enquire about your stay",
+    "href": "/contact/"
+  }
+}

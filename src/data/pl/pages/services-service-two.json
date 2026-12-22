@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Pokój rodzinny | Pine Pensjonat Karpacz",
+    "description": "Pokój rodzinny 28 m² dla trzech osób w Karpaczu, z łóżkiem małżeńskim, rozkładaną sofą, prywatną łazienką i śniadaniem w cenie."
+  },
+  "label": "Pokój rodzinny",
+  "heroImage": {
+    "src": "/images/demo/room-family.webp",
+    "alt": "Pokój rodzinny z łóżkiem małżeńskim i rozkładaną sofą",
+    "note": "28 m²"
+  },
+  "tagline": "Pokój rodzinny",
+  "title": "Pokój rodzinny",
+  "lead": "Miejsce dla trzyosobowej rodziny: łóżko małżeńskie, rozkładana sofa i miejsce na wszystkie torby.",
+  "sections": [
+    {
+      "heading": "Przestrzeń",
+      "body": "28 m² dla maksymalnie trzech osób. Dzięki rozkładanej sofie dziecko śpi w tym samym pokoju."
+    },
+    {
+      "heading": "Wyposażenie",
+      "body": "Prywatna łazienka z wanną i prysznicem, ręczniki, Wi-Fi, łóżeczko na życzenie i gry planszowe na deszczowe popołudnia."
+    },
+    {
+      "heading": "Cena",
+      "body": "Od 390 zł za noc dla trzech osób, ze śniadaniem. Minimalny pobyt to dwie noce."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pobyt",
+    "href": "/contact/"
+  }
+}

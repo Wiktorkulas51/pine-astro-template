@@ -1,0 +1,58 @@
+{
+  "title": "Obudź się pod Śnieżką",
+  "description": "Sześć drewnianych pokoi w Karpaczu, śniadanie od 8:00 i czerwony szlak, który zaczyna się przy naszej bramie.",
+  "primaryCta": {
+    "label": "Sprawdź termin",
+    "href": "/#availability"
+  },
+  "secondaryCta": {
+    "label": "Zobacz pokoje",
+    "href": "/rooms/"
+  },
+  "rating": {
+    "score": "9,6",
+    "label": "ocena gości"
+  },
+  "image": {
+    "alt": "Drewniany pensjonat w Karpaczu, w tle Śnieżka",
+    "placeholder": "Drewniany pensjonat z widokiem na Śnieżkę",
+    "src": "/images/demo/hero.webp"
+  },
+  "imageNote": "Karpacz, 720 m n.p.m.",
+  "signs": [
+    {
+      "destination": "Śnieżka",
+      "time": "3 h 10 min",
+      "trail": "red"
+    },
+    {
+      "destination": "Świątynia Wang",
+      "time": "15 min",
+      "trail": "blue"
+    },
+    {
+      "destination": "Dziki Wodospad",
+      "time": "25 min",
+      "trail": "yellow"
+    },
+    {
+      "destination": "Wyciąg Kopa",
+      "time": "600 m",
+      "trail": "green"
+    }
+  ],
+  "booking": {
+    "arrival": "Przyjazd",
+    "departure": "Wyjazd",
+    "guests": "Goście",
+    "guestOptions": [
+      "1 osoba",
+      "2 osoby",
+      "3 osoby",
+      "4 osoby",
+      "5 osób",
+      "6 osób"
+    ],
+    "note": "Minimum 2 noce, śniadanie w cenie"
+  }
+}

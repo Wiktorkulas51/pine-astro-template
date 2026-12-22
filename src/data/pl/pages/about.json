@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "O Pine Pensjonat",
+    "description": "Kameralny pensjonat w Karpaczu, sześć pokoi i śniadania przed wyjściem na szlak."
+  },
+  "label": "O nas",
+  "heroImage": {
+    "src": "/images/demo/hosts.webp",
+    "alt": "Ewa i Tomasz przy wejściu do Pine",
+    "note": "12 lat na rynku"
+  },
+  "tagline": "O nas",
+  "title": "Gospodarze z sercem do gór",
+  "lead": "Kameralny pensjonat w Karpaczu, sześć pokoi i śniadania przed wyjściem na szlak.",
+  "sections": [
+    {
+      "heading": "Nasz dom",
+      "body": "Pine to drewniany dom przy ulicy Leśnej, który Ewa i Tomasz dwanaście lat temu zamienili w pensjonat. Pokoi jest sześć celowo: drugiego ranka znamy każdego gościa z imienia."
+    },
+    {
+      "heading": "Blisko gór",
+      "body": "Czerwony szlak na Śnieżkę zaczyna się przy naszej furtce, do Świątyni Wang idzie się 15 minut, a wyciąg na Kopę jest 600 m dalej. Zapytaj wieczorem, a podpowiemy trasę na pogodę następnego dnia."
+    },
+    {
+      "heading": "Dobre poranki",
+      "body": "Śniadanie podajemy od 8:00 do 10:00 przy jednym długim stole: chleb z piekarni w Karpaczu, sery z okolicznych gospodarstw i nasze konfitury. O diecie powiedz przy rezerwacji. Przed wczesnym wyjściem na szlak pakujemy kanapki."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pobyt",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Good to know before you arrive",
+  "description": "The few rules that keep six rooms calm and mornings early. Anything else, just ask.",
+  "rules": [
+    { "label": "Check-in", "value": "15:00 to 20:00", "detail": "Arriving later? Let us know and we will leave your key in the lockbox by the door." },
+    { "label": "Check-out", "value": "by 11:00", "detail": "Leave your bags with us and take one more walk." },
+    { "label": "Minimum stay", "value": "2 nights", "detail": "3 nights over Christmas, New Year and long weekends." },
+    { "label": "Parking", "value": "Free, on site", "detail": "Six spaces behind the house, one per room. Bring winter tyres from December." },
+    { "label": "Pets", "value": "By arrangement", "detail": "Dogs up to 15 kg in selected rooms, 40 PLN per night. Tell us when you book." },
+    { "label": "Quiet hours", "value": "22:00 to 7:00", "detail": "Most guests set off early, so evenings stay quiet." }
+  ],
+  "cta": {
+    "label": "Ask about your stay",
+    "href": "/contact/"
+  }
+}

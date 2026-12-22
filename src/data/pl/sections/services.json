@@ -1,0 +1,82 @@
+{
+  "title": "Znajdź swój pokój",
+  "description": "Sześć przestrzeni na odpoczynek po dniu w górach.",
+  "link": {
+    "label": "Wszystkie pokoje",
+    "href": "/rooms/"
+  },
+  "items": [
+    {
+      "title": "Pokój dwuosobowy",
+      "description": "18 m² · 2 osoby",
+      "price": "od 240 zł",
+      "priceUnit": "za noc",
+      "href": "/rooms/double-room/",
+      "image": {
+        "src": "/images/demo/room-double.webp",
+        "alt": "Drewniane łóżko w pokoju z widokiem na góry",
+        "placeholder": "Drewniane łóżko w pokoju z widokiem na góry"
+      }
+    },
+    {
+      "title": "Pokój rodzinny",
+      "description": "28 m² · 3 osoby",
+      "price": "od 390 zł",
+      "priceUnit": "za noc",
+      "href": "/rooms/family-room/",
+      "image": {
+        "src": "/images/demo/room-family.webp",
+        "alt": "Pokój z dwoma łóżkami i sofą",
+        "placeholder": "Pokój z dwoma łóżkami i sofą"
+      }
+    },
+    {
+      "title": "Pokój twin",
+      "description": "20 m² · 2 osoby",
+      "price": "od 260 zł",
+      "priceUnit": "za noc",
+      "href": "/rooms/twin-room/",
+      "image": {
+        "src": "/images/demo/room-twin.webp",
+        "alt": "Dwa osobne łóżka w drewnianym pokoju",
+        "placeholder": "Dwa osobne łóżka w drewnianym pokoju"
+      }
+    },
+    {
+      "title": "Pokój z balkonem",
+      "description": "22 m² · 2 osoby",
+      "price": "od 300 zł",
+      "priceUnit": "za noc",
+      "href": "/rooms/",
+      "image": {
+        "src": "/images/demo/room-balcony.webp",
+        "alt": "Łóżko przy otwartym balkonie z widokiem na góry",
+        "placeholder": "Łóżko przy otwartym balkonie z widokiem na góry"
+      }
+    },
+    {
+      "title": "Pokój na poddaszu",
+      "description": "19 m² · 2 osoby",
+      "price": "od 270 zł",
+      "priceUnit": "za noc",
+      "href": "/rooms/",
+      "image": {
+        "src": "/images/demo/room-attic.webp",
+        "alt": "Łóżko pod drewnianym skosem",
+        "placeholder": "Łóżko pod drewnianym skosem"
+      }
+    },
+    {
+      "title": "Apartament",
+      "description": "32 m² · 2 osoby",
+      "price": "od 420 zł",
+      "priceUnit": "za noc",
+      "href": "/rooms/",
+      "image": {
+        "src": "/images/demo/room-suite.webp",
+        "alt": "Apartament z łóżkiem i częścią wypoczynkową",
+        "placeholder": "Apartament z łóżkiem i częścią wypoczynkową"
+      }
+    }
+  ]
+}

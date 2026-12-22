@@ -1,0 +1,19 @@
+/* Optional font switcher. Non-system options use the installed Oswald and Source Sans 3 fonts. */
+
+html[data-font-set="classic"] {
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Georgia", serif;
+  font-family: var(--font-sans);
+}
+
+html[data-font-set="editorial"] {
+  --font-sans: "Georgia", serif;
+  --font-heading: "Georgia", serif;
+  font-family: var(--font-sans);
+}
+
+html[data-font-set="minimal"] {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Oswald Variable", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Wspomnienia naszych gości",
+  "rating": {
+    "score": "9,6",
+    "label": "ocena gości"
+  },
+  "items": [
+    {
+      "quote": "Wyszliśmy na Śnieżkę o siódmej z kanapkami od pani Ewy. Czerwony szlak naprawdę zaczyna się przy bramie, a po powrocie w pokoju było ciepło i zupełnie cicho.",
+      "author": "Anna",
+      "role": "luty, para"
+    },
+    {
+      "quote": "Dzieci do dziś wspominają wspólne śniadania i spacer do wodospadu. Pan Tomasz rozrysował nam trasę, którą dał radę przejść sześciolatek.",
+      "author": "Marek",
+      "role": "lipiec, rodzina"
+    },
+    {
+      "quote": "Miłe przyjęcie, suszarnia na buty narciarskie i gospodarz, który wiedział, który wyciąg działa. Wygodna baza na weekend.",
+      "author": "Kasia",
+      "role": "styczeń, znajomi"
+    }
+  ]
+}

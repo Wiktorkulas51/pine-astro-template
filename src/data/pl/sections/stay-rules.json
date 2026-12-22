@@ -1,0 +1,16 @@
+{
+  "title": "Dobrze wiedzieć przed przyjazdem",
+  "description": "Kilka zasad, dzięki którym w sześciu pokojach jest spokojnie, a poranki zaczynają się wcześnie. O resztę po prostu zapytaj.",
+  "rules": [
+    { "label": "Zameldowanie", "value": "15:00 do 20:00", "detail": "Przyjedziesz później? Daj znać, a klucz zostawimy w skrytce przy drzwiach." },
+    { "label": "Wymeldowanie", "value": "do 11:00", "detail": "Bagaże możesz zostawić u nas i pójść na jeszcze jeden spacer." },
+    { "label": "Minimalny pobyt", "value": "2 noce", "detail": "3 noce w święta, Sylwestra i długie weekendy." },
+    { "label": "Parking", "value": "Bezpłatny, na miejscu", "detail": "Sześć miejsc za domem, jedno na pokój. Od grudnia przydadzą się opony zimowe." },
+    { "label": "Zwierzęta", "value": "Po uzgodnieniu", "detail": "Psy do 15 kg w wybranych pokojach, 40 zł za noc. Napisz przy rezerwacji." },
+    { "label": "Cisza nocna", "value": "22:00 do 7:00", "detail": "Większość gości wychodzi na szlak wcześnie, więc wieczory są spokojne." }
+  ],
+  "cta": {
+    "label": "Zapytaj o pobyt",
+    "href": "/contact/"
+  }
+}

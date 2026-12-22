@@ -1,0 +1,109 @@
+{
+  "breakfast": {
+    "title": "Śniadanie przed szlakiem",
+    "hours": "8:00 do 10:00",
+    "description": "Świeże pieczywo, sery i przetwory. Daj nam znać o diecie przed przyjazdem.",
+    "images": [
+      {
+        "src": "/images/demo/breakfast.webp",
+        "alt": "Chleb, sery i przetwory na stole"
+      },
+      {
+        "src": "/images/demo/dining-room.webp",
+        "alt": "Kobieta przygotowuje stół w jadalni"
+      },
+      {
+        "src": "/images/demo/kitchen.webp",
+        "alt": "Kobieta przygotowuje śniadanie w kuchni"
+      }
+    ]
+  },
+  "seasons": [
+    {
+      "name": "Lato",
+      "images": [
+        {
+          "src": "/images/demo/summer-meadow.webp",
+          "alt": "Turyści na górskiej ścieżce wśród łąk"
+        },
+        {
+          "src": "/images/demo/summer-stream.webp",
+          "alt": "Potok wśród skał i drzew"
+        }
+      ]
+    },
+    {
+      "name": "Zima",
+      "images": [
+        {
+          "src": "/images/demo/winter-trail.webp",
+          "alt": "Turyści na zaśnieżonym szlaku w lesie"
+        },
+        {
+          "src": "/images/demo/winter-ski.webp",
+          "alt": "Narciarze na stoku z widokiem na góry"
+        }
+      ]
+    }
+  ],
+  "trails": [
+    {
+      "name": "Śnieżka",
+      "image": {
+        "src": "/images/demo/trail-sniezka.webp",
+        "alt": "Turyści na kamiennej ścieżce w kierunku szczytu"
+      }
+    },
+    {
+      "name": "Leśny szlak",
+      "image": {
+        "src": "/images/demo/trail-forest.webp",
+        "alt": "Leśna ścieżka wśród świerków"
+      }
+    },
+    {
+      "name": "Kosodrzewina",
+      "image": {
+        "src": "/images/demo/trail-pines.webp",
+        "alt": "Górska ścieżka wśród kosodrzewiny"
+      }
+    },
+    {
+      "name": "Panorama Karkonoszy",
+      "image": {
+        "src": "/images/demo/trail-ridge.webp",
+        "alt": "Widok na górski grzbiet"
+      }
+    }
+  ],
+  "hosts": {
+    "src": "/images/demo/hosts.webp",
+    "alt": "Gospodarze przy wejściu do pensjonatu"
+  },
+  "stayRules": {
+    "checkIn": "15:00 do 20:00",
+    "checkOut": "11:00",
+    "parking": "Parking na miejscu",
+    "pets": "Zwierzęta po wcześniejszym uzgodnieniu"
+  },
+  "booking": {
+    "currency": "PLN",
+    "breakfastIncluded": true,
+    "minimumNights": 2,
+    "seasonRates": [
+      {
+        "name": "Lato i zima",
+        "from": "2027-06-01",
+        "to": "2027-08-31",
+        "multiplier": 1.2
+      },
+      {
+        "name": "Zima",
+        "from": "2027-12-01",
+        "to": "2028-02-29",
+        "multiplier": 1.2
+      }
+    ],
+    "occupiedDates": []
+  }
+}

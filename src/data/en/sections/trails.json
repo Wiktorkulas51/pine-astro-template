@@ -1,0 +1,74 @@
+{
+  "title": "Trails from our gate",
+  "description": "Four marked routes start within a few minutes of the house, from an evening walk to the waterfall to a full day on Śnieżka.",
+  "seasonsLabel": "Season",
+  "seasons": [
+    {
+      "name": "Summer",
+      "note": "Meadows on the ridge, a cold stream after the walk and long evenings on the terrace.",
+      "images": [
+        {
+          "src": "/images/demo/summer-meadow.webp",
+          "alt": "Hikers on a mountain path through summer meadows",
+          "placeholder": "Hikers on a mountain path through summer meadows"
+        },
+        {
+          "src": "/images/demo/summer-stream.webp",
+          "alt": "Mountain stream among rocks and spruce trees",
+          "placeholder": "Mountain stream among rocks and spruce trees"
+        }
+      ]
+    },
+    {
+      "name": "Winter",
+      "note": "Kopa slopes 600 m away, snowy forest trails above Karpacz and a warm drying room for boots.",
+      "images": [
+        {
+          "src": "/images/demo/winter-trail.webp",
+          "alt": "Hikers on a snowy forest trail",
+          "placeholder": "Hikers on a snowy forest trail"
+        },
+        {
+          "src": "/images/demo/winter-ski.webp",
+          "alt": "Skiers on a slope with a view of the Karkonosze",
+          "placeholder": "Skiers on a slope with a view of the Karkonosze"
+        }
+      ]
+    }
+  ],
+  "trails": [
+    {
+      "name": "Śnieżka via Łomniczka Cirque",
+      "trail": "red",
+      "time": "3 h 10 min",
+      "distance": "9.5 km",
+      "level": "Demanding"
+    },
+    {
+      "name": "Wang Temple and Karpacz Górny",
+      "trail": "blue",
+      "time": "15 min",
+      "distance": "1 km",
+      "level": "Easy"
+    },
+    {
+      "name": "Wild Waterfall on the Łomnica",
+      "trail": "yellow",
+      "time": "25 min",
+      "distance": "1.8 km",
+      "level": "Easy"
+    },
+    {
+      "name": "Strzecha Akademicka hut",
+      "trail": "green",
+      "time": "1 h 40 min",
+      "distance": "4.5 km",
+      "level": "Moderate"
+    }
+  ],
+  "labels": {
+    "time": "Walking time",
+    "distance": "Distance",
+    "level": "Difficulty"
+  }
+}

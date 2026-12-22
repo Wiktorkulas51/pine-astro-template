@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "title": "Regulamin",
+    "description": "Zasady korzystania ze strony Pine Pensjonat."
+  },
+  "label": "Regulamin",
+  "tagline": "Prawne",
+  "title": "Regulamin",
+  "lead": "Najważniejsze zasady rezerwacji i pobytu w Pine.",
+  "sections": [
+    {
+      "heading": "Rezerwacja",
+      "body": "Dostępność i cenę potwierdzamy telefonicznie lub mailowo. Minimalny pobyt to dwie noce."
+    },
+    {
+      "heading": "Przyjazd i wyjazd",
+      "body": "Zameldowanie od 15:00, wymeldowanie do 11:00. O późnym przyjeździe daj znać wcześniej."
+    },
+    {
+      "heading": "Kontakt",
+      "body": "Pytania o pobyt kieruj na adres kontakt@pinepensjonat.pl albo zadzwoń."
+    }
+  ]
+}

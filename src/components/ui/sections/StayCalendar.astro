@@ -1,0 +1,532 @@
+---
+// Why: brief card 2, the main differentiator. Guests of a six-room guesthouse ask "is it free and how
+// much for the whole stay?", so the page answers both before the enquiry: booked nights per room,
+// seasonal rates and the total with breakfast. Data is static JSON to be replaced with your own.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const locale = getLocale(Astro);
+const { availability } = getContent(locale);
+const { labels } = availability;
+const intlLocale = locale === 'pl' ? 'pl-PL' : 'en-GB';
+const money = new Intl.NumberFormat(intlLocale, { style: 'currency', currency: availability.currency, maximumFractionDigits: 0, useGrouping: 'always' });
+const firstRoom = availability.rooms[0];
+---
+
+<Section class="stay-calendar" id="availability">
+  <Container>
+    <div class="stay-calendar__intro">
+      <Heading level={2} variant="section-title">{availability.title}</Heading>
+      <Text variant="lead" class="ui-text-on-light-subtle">{availability.description}</Text>
+    </div>
+
+    <div class="stay-calendar__grid" data-stay-calendar data-locale={intlLocale}>
+      <script type="application/json" data-stay-config set:html={JSON.stringify(availability)} />
+
+      <div class="stay-calendar__card">
+        <div class="stay-calendar__choices">
+          <label class="stay-calendar__field">
+            <span>{labels.room}</span>
+            <select data-stay-room>
+              {availability.rooms.map((room) => (
+                <option value={room.id}>{room.name} · {money.format(room.pricePerNight)}</option>
+              ))}
+            </select>
+          </label>
+          <label class="stay-calendar__field">
+            <span>{labels.guests}</span>
+            <select data-stay-guests>
+              {availability.guestOptions.map((option, index) => (
+                <option value={index + 1} selected={index === 1}>{option}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div class="stay-calendar__month">
+          <button type="button" class="stay-calendar__nav" data-stay-prev aria-label={labels.previousMonth}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+          </button>
+          <h3 class="stay-calendar__month-name" id="stay-calendar-month" aria-live="polite" data-stay-month></h3>
+          <button type="button" class="stay-calendar__nav" data-stay-next aria-label={labels.nextMonth}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+        </div>
+
+        <table class="stay-calendar__table" role="grid" aria-labelledby="stay-calendar-month" aria-describedby="stay-calendar-hint">
+          <thead><tr data-stay-weekdays></tr></thead>
+          <tbody data-stay-days></tbody>
+        </table>
+
+        <div class="stay-calendar__footer">
+          <ul class="stay-calendar__legend">
+            <li><span class="stay-calendar__swatch"></span>{labels.available}</li>
+            <li><span class="stay-calendar__swatch stay-calendar__swatch--booked"></span>{labels.booked}</li>
+            <li><span class="stay-calendar__swatch stay-calendar__swatch--stay"></span>{labels.yourStay}</li>
+          </ul>
+          <p class="stay-calendar__hint" id="stay-calendar-hint">{labels.keyboardHint}</p>
+        </div>
+      </div>
+
+      <aside class="stay-calendar__summary">
+        <dl class="stay-calendar__dates">
+          <div><dt>{labels.arrival}</dt><dd data-stay-arrival>{labels.notSet}</dd></div>
+          <div><dt>{labels.departure}</dt><dd data-stay-departure>{labels.notSet}</dd></div>
+        </dl>
+        <ul class="stay-calendar__lines">
+          <li><span data-stay-room-name>{firstRoom.name}</span><span data-stay-rate>{money.format(firstRoom.pricePerNight)} {labels.perNight}</span></li>
+          <li data-stay-season hidden></li>
+          <li><span class="trail-mark" aria-hidden="true"></span>{labels.breakfast}</li>
+        </ul>
+        <div class="stay-calendar__total" data-stay-total-row hidden>
+          <span>{labels.total}</span>
+          <strong data-stay-total></strong>
+        </div>
+        <p class="stay-calendar__status" role="status" data-stay-status>{availability.status.pickArrival}</p>
+        <a class="stay-calendar__cta" href={availability.cta.href} data-stay-cta>{availability.cta.label}</a>
+        <p class="stay-calendar__note">{availability.ctaNote}</p>
+      </aside>
+    </div>
+  </Container>
+</Section>
+
+<script>
+  import {
+    addDays,
+    isBooked,
+    monthGrid,
+    quoteStay,
+    todayIso,
+    toTime,
+    type StayRoom,
+    type StaySeason,
+  } from '@/utils/stay-calendar';
+
+  interface Config {
+    currency: string;
+    minimumNights: number;
+    rooms: StayRoom[];
+    seasons: StaySeason[];
+    guestOptions: string[];
+    nightForms: Record<string, string>;
+    labels: Record<string, string>;
+    status: Record<string, string>;
+    enquiryMessage: string;
+    cta: { href: string };
+  }
+
+  const MONTHS_AHEAD = 18;
+  const fill = (template: string, values: Record<string, string>) =>
+    template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '');
+
+  const initCalendar = (root: HTMLElement) => {
+    const config: Config = JSON.parse(root.querySelector('[data-stay-config]')?.textContent ?? '{}');
+    const locale = root.dataset.locale ?? 'en-GB';
+    const money = new Intl.NumberFormat(locale, { style: 'currency', currency: config.currency, maximumFractionDigits: 0, useGrouping: 'always' });
+    const plural = new Intl.PluralRules(locale);
+    const monthName = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const longDate = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const shortDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' });
+    const nightsText = (n: number) => `${n} ${config.nightForms[plural.select(n)] ?? config.nightForms.other}`;
+    const formatDate = (iso: string) => shortDate.format(new Date(toTime(iso)));
+
+    const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const roomSelect = $<HTMLSelectElement>('[data-stay-room]');
+    const guestSelect = $<HTMLSelectElement>('[data-stay-guests]');
+    const body = $('[data-stay-days]');
+    const status = $('[data-stay-status]');
+    const cta = $<HTMLAnchorElement>('[data-stay-cta]');
+    // The built link already carries the base path, the JSON config does not.
+    const ctaHref = cta.getAttribute('href') ?? config.cta.href;
+    const prev = $<HTMLButtonElement>('[data-stay-prev]');
+    const next = $<HTMLButtonElement>('[data-stay-next]');
+
+    const today = todayIso();
+    const firstMonth = { year: Number(today.slice(0, 4)), month: Number(today.slice(5, 7)) - 1 };
+    const monthIndex = (iso: string) => (Number(iso.slice(0, 4)) - firstMonth.year) * 12 + Number(iso.slice(5, 7)) - 1 - firstMonth.month;
+
+    // The hero form sends ?arrival=&departure=&guests= to this section, so its dates carry over.
+    const params = new URLSearchParams(window.location.search);
+    const validDate = (value: string | null) => (value && /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= today ? value : null);
+    let arrival = validDate(params.get('arrival'));
+    let departure = validDate(params.get('departure'));
+    if (!arrival || (departure && departure <= arrival)) departure = null;
+    const guestsParam = Number(params.get('guests'));
+    if (guestsParam >= 1 && guestsParam <= config.guestOptions.length) guestSelect.value = String(guestsParam);
+    let offset = arrival ? Math.min(Math.max(monthIndex(arrival), 0), MONTHS_AHEAD) : 0;
+    let focusDate = arrival ?? today;
+
+    const room = () => config.rooms.find((item) => item.id === roomSelect.value) ?? config.rooms[0];
+
+    const weekdays = $('[data-stay-weekdays]');
+    weekdays.innerHTML = Array.from({ length: 7 }, (_, i) => {
+      // 2024-01-01 was a Monday.
+      const day = new Date(Date.UTC(2024, 0, 1 + i));
+      return `<th scope="col" abbr="${new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(day)}">${weekday.format(day)}</th>`;
+    }).join('');
+
+    const render = (moveFocus = false) => {
+      const year = firstMonth.year + Math.floor((firstMonth.month + offset) / 12);
+      const month = (firstMonth.month + offset) % 12;
+      const label = monthName.format(new Date(Date.UTC(year, month, 1)));
+      $('[data-stay-month]').textContent = label.charAt(0).toUpperCase() + label.slice(1);
+      prev.disabled = offset <= 0;
+      next.disabled = offset >= MONTHS_AHEAD;
+
+      const days = monthGrid(year, month);
+      if (!days.includes(focusDate)) focusDate = days.find((day) => day && day >= today) ?? (days.find(Boolean) as string);
+      const current = room();
+      const cells = days.map((day) => {
+        if (!day) return '<td role="gridcell"></td>';
+        const past = day < today;
+        const booked = isBooked(current, day);
+        const start = day === arrival;
+        const end = day === departure;
+        const inStay = arrival && departure && day > arrival && day < departure;
+        const classes = [
+          'stay-calendar__day',
+          past && 'is-past',
+          booked && 'is-booked',
+          (start || end) && 'is-edge',
+          inStay && 'is-range',
+          day === today && 'is-today',
+        ].filter(Boolean).join(' ');
+        const state = booked ? config.labels.booked : config.labels.available;
+        const role = start ? `, ${config.labels.arrival}` : end ? `, ${config.labels.departure}` : '';
+        return `<td role="gridcell"><button type="button" class="${classes}" data-date="${day}" tabindex="${day === focusDate ? 0 : -1}"`
+          + ` aria-label="${longDate.format(new Date(toTime(day)))}, ${state}${role}"`
+          + ` aria-pressed="${start || end}"${past ? ' aria-disabled="true"' : ''}>${Number(day.slice(8))}</button></td>`;
+      });
+      const rows: string[] = [];
+      for (let i = 0; i < cells.length; i += 7) rows.push(`<tr>${cells.slice(i, i + 7).join('')}${'<td role="gridcell"></td>'.repeat(Math.max(0, 7 - cells.slice(i, i + 7).length))}</tr>`);
+      body.innerHTML = rows.join('');
+      if (moveFocus) body.querySelector<HTMLButtonElement>(`[data-date="${focusDate}"]`)?.focus();
+      updateSummary();
+    };
+
+    const updateSummary = () => {
+      const current = room();
+      const guests = Number(guestSelect.value);
+      $('[data-stay-room-name]').textContent = current.name;
+      $('[data-stay-rate]').textContent = `${money.format(current.pricePerNight)} ${config.labels.perNight}`;
+      $('[data-stay-arrival]').textContent = arrival ? formatDate(arrival) : config.labels.notSet;
+      $('[data-stay-departure]').textContent = departure ? formatDate(departure) : config.labels.notSet;
+      const season = $('[data-stay-season]');
+      const total = $('[data-stay-total]');
+      const totalRow = $('[data-stay-total-row]');
+      cta.href = ctaHref;
+      totalRow.hidden = !arrival || !departure;
+      if (!arrival || !departure) {
+        season.hidden = true;
+        status.textContent = arrival ? config.status.pickDeparture : config.status.pickArrival;
+        return;
+      }
+      const quote = quoteStay(current, config.seasons, arrival, departure, guests, config.minimumNights);
+      season.hidden = quote.seasonNights.length === 0;
+      season.textContent = quote.seasonNights
+        .map((item) => fill(config.labels.seasonRate, { season: item.name, nights: nightsText(item.nights) }))
+        .join(' · ');
+      total.textContent = money.format(quote.total);
+      const values = {
+        nights: nightsText(quote.problem === 'tooShort' ? config.minimumNights : quote.nights),
+        guests: config.guestOptions[(quote.problem === 'tooManyGuests' ? current.maxGuests : guests) - 1] ?? '',
+      };
+      status.textContent = fill(config.status[quote.problem ?? 'ready'], values);
+      if (!quote.problem) {
+        const message = fill(config.enquiryMessage, {
+          room: current.name,
+          arrival: formatDate(arrival),
+          departure: formatDate(departure),
+          nights: nightsText(quote.nights),
+          guests: config.guestOptions[guests - 1] ?? '',
+          total: money.format(quote.total),
+        });
+        cta.href = `${ctaHref}?message=${encodeURIComponent(message)}`;
+      }
+    };
+
+    const choose = (day: string) => {
+      if (day < today) return;
+      focusDate = day;
+      if (!arrival || departure || day <= arrival) {
+        arrival = day;
+        departure = null;
+      } else {
+        departure = day;
+      }
+      render(true);
+    };
+
+    body.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-date]');
+      if (button) choose(button.dataset.date!);
+    });
+
+    body.addEventListener('keydown', (event) => {
+      const moves: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+      let target: string | null = null;
+      if (event.key in moves) target = addDays(focusDate, moves[event.key]);
+      else if (event.key === 'PageUp' || event.key === 'PageDown') {
+        const date = new Date(toTime(focusDate));
+        date.setUTCMonth(date.getUTCMonth() + (event.key === 'PageUp' ? -1 : 1));
+        target = date.toISOString().slice(0, 10);
+      } else if (event.key === 'Home' || event.key === 'End') {
+        const dayOfWeek = (new Date(toTime(focusDate)).getUTCDay() + 6) % 7;
+        target = addDays(focusDate, event.key === 'Home' ? -dayOfWeek : 6 - dayOfWeek);
+      }
+      if (!target) return;
+      event.preventDefault();
+      const index = monthIndex(target);
+      if (index < 0 || index > MONTHS_AHEAD) return;
+      focusDate = target;
+      offset = index;
+      render(true);
+    });
+
+    prev.addEventListener('click', () => { offset -= 1; render(); });
+    next.addEventListener('click', () => { offset += 1; render(); });
+    roomSelect.addEventListener('change', () => render());
+    guestSelect.addEventListener('change', updateSummary);
+    render();
+  };
+
+  // ClientRouter swaps the page body, so the calendar is built again after every navigation.
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-stay-calendar]').forEach(initCalendar);
+  });
+</script>
+
+<style is:global>
+  .stay-calendar__intro {
+    display: grid;
+    gap: 1rem;
+    max-width: 42rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .stay-calendar__grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .stay-calendar__card {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1rem, 0.5rem + 2vw, 2rem);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-surface);
+  }
+  .stay-calendar__choices {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .stay-calendar__field {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--ui-radius-md);
+    background: var(--color-background);
+  }
+  .stay-calendar__field:focus-within { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; }
+  .stay-calendar__field span { font-size: 0.8125rem; color: var(--color-on-surface-variant); }
+  .stay-calendar__field select {
+    appearance: none;
+    min-height: 1.75rem;
+    padding: 0 1.5rem 0 0;
+    border: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center / 1.125rem no-repeat;
+    text-overflow: ellipsis;
+    color: var(--ui-text-on-light);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .stay-calendar__field select:focus { outline: none; }
+  .stay-calendar__month {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .stay-calendar__month-name {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+    font-weight: 500;
+  }
+  .stay-calendar__nav {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ui-text-on-light);
+    cursor: pointer;
+    transition: background-color 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .stay-calendar__nav svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .stay-calendar__nav:hover:not(:disabled) { background: var(--color-surface-container); }
+  .stay-calendar__nav:disabled { opacity: 0.35; cursor: default; }
+  .stay-calendar__nav:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 2px; }
+  .stay-calendar__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.3rem;
+    table-layout: fixed;
+  }
+  .stay-calendar__table th {
+    padding-bottom: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+    text-transform: capitalize;
+  }
+  .stay-calendar__table td { padding: 0; }
+  .stay-calendar__day {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    max-height: 3.25rem;
+    border: 0;
+    border-radius: var(--ui-radius-base);
+    background: transparent;
+    color: var(--ui-text-on-light);
+    font-family: var(--font-heading);
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .stay-calendar__day:hover:not(.is-past):not(.is-edge) { background: color-mix(in oklab, var(--color-brand-primary) 10%, transparent); }
+  .stay-calendar__day:focus-visible { outline: 2px solid var(--color-brand-primary); outline-offset: 1px; z-index: 1; }
+  .stay-calendar__day.is-today { box-shadow: inset 0 0 0 1px var(--color-outline); }
+  .stay-calendar__day.is-past { color: color-mix(in oklab, var(--ui-text-on-light) 30%, transparent); cursor: default; }
+  /* Booked nights are crossed like a closed trail on a map: still readable, clearly unavailable. */
+  .stay-calendar__day.is-booked { color: color-mix(in oklab, var(--ui-text-on-light) 45%, transparent); }
+  .stay-calendar__day.is-booked::after {
+    content: "";
+    position: absolute;
+    inset: 50% 22% auto;
+    height: 2px;
+    background: var(--color-trail-red);
+    rotate: -35deg;
+  }
+  .stay-calendar__day.is-range { border-radius: 0; background: var(--color-brand-accent); }
+  .stay-calendar__day.is-edge { background: var(--color-brand-primary); color: var(--color-on-primary); }
+  .stay-calendar__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+  .stay-calendar__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+  }
+  .stay-calendar__legend li { display: flex; align-items: center; gap: 0.5rem; }
+  .stay-calendar__swatch {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px var(--color-outline-variant);
+  }
+  .stay-calendar__swatch--booked::after {
+    content: "";
+    position: absolute;
+    inset: 50% 10% auto;
+    height: 2px;
+    background: var(--color-trail-red);
+    rotate: -35deg;
+  }
+  .stay-calendar__swatch--stay { background: var(--color-brand-primary); box-shadow: none; }
+  .stay-calendar__hint { margin: 0; font-size: 0.8125rem; color: var(--color-on-surface-variant); }
+  .stay-calendar__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
+  }
+  .stay-calendar__dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+  .stay-calendar__dates dt { font-size: 0.8125rem; opacity: 0.7; }
+  .stay-calendar__dates dd {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 500;
+  }
+  .stay-calendar__lines {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 1rem 0;
+    border-block: 1px solid color-mix(in oklab, var(--color-on-primary) 20%, transparent);
+    list-style: none;
+    font-size: 0.9375rem;
+  }
+  .stay-calendar__lines li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .stay-calendar__lines li:has(.trail-mark) { justify-content: flex-start; }
+  .stay-calendar__lines li[hidden] { display: none; }
+  .stay-calendar__total[hidden] { display: none; }
+  .stay-calendar__total { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .stay-calendar__total span { font-size: 0.9375rem; opacity: 0.8; }
+  .stay-calendar__total strong {
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stay-calendar__status { margin: 0; min-height: 3em; font-size: 0.9375rem; }
+  .stay-calendar__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    border-radius: var(--ui-radius-md);
+    background: var(--color-brand-accent);
+    color: var(--color-brand-dark);
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .stay-calendar__cta:hover { background: var(--color-surface); }
+  .stay-calendar__cta:focus-visible { outline: 2px solid var(--color-on-primary); outline-offset: 3px; }
+  .stay-calendar__note { margin: 0; font-size: 0.8125rem; opacity: 0.75; }
+  @media (max-width: 30rem) {
+    .stay-calendar__choices { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 64rem) {
+    .stay-calendar__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: start; }
+    .stay-calendar__summary { position: sticky; top: 7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stay-calendar__day,
+    .stay-calendar__nav,
+    .stay-calendar__cta { transition: none; }
+  }
+</style>

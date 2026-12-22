@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "label": "Pokoje",
+      "href": "/rooms/",
+      "children": [
+        {
+          "label": "Pokój dwuosobowy",
+          "href": "/rooms/double-room/"
+        },
+        {
+          "label": "Pokój rodzinny",
+          "href": "/rooms/family-room/"
+        },
+        {
+          "label": "Pokój twin",
+          "href": "/rooms/twin-room/"
+        }
+      ]
+    },
+    {
+      "label": "Okolica",
+      "href": "/area/"
+    },
+    {
+      "label": "O nas",
+      "href": "/about/"
+    },
+    {
+      "label": "Kontakt",
+      "href": "/contact/"
+    }
+  ],
+  "cta": {
+    "label": "Sprawdź termin",
+    "href": "/contact/",
+    "hoverLabel": "Wybierz daty"
+  },
+  "aria": {
+    "menuOpen": "Otwórz menu nawigacji",
+    "menuClose": "Zamknij menu nawigacji",
+    "menuExpand": "Rozwiń podmenu",
+    "navMain": "Główna nawigacja",
+    "drawer": "Menu nawigacji",
+    "language": "Język"
+  }
+}

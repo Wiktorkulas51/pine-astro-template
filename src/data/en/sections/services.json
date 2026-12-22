@@ -1,0 +1,82 @@
+{
+  "title": "Find your room",
+  "description": "Six spaces to rest after a day in the mountains.",
+  "link": {
+    "label": "All rooms",
+    "href": "/rooms/"
+  },
+  "items": [
+    {
+      "title": "Double room",
+      "description": "18 m² · 2 guests",
+      "price": "from 240 PLN",
+      "priceUnit": "per night",
+      "href": "/rooms/double-room/",
+      "image": {
+        "src": "/images/demo/room-double.webp",
+        "alt": "Wooden bed in a mountain view room",
+        "placeholder": "Wooden bed in a mountain view room"
+      }
+    },
+    {
+      "title": "Family room",
+      "description": "28 m² · 3 guests",
+      "price": "from 390 PLN",
+      "priceUnit": "per night",
+      "href": "/rooms/family-room/",
+      "image": {
+        "src": "/images/demo/room-family.webp",
+        "alt": "Room with two beds and a sofa",
+        "placeholder": "Room with two beds and a sofa"
+      }
+    },
+    {
+      "title": "Twin room",
+      "description": "20 m² · 2 guests",
+      "price": "from 260 PLN",
+      "priceUnit": "per night",
+      "href": "/rooms/twin-room/",
+      "image": {
+        "src": "/images/demo/room-twin.webp",
+        "alt": "Two single beds in a wooden room",
+        "placeholder": "Two single beds in a wooden room"
+      }
+    },
+    {
+      "title": "Balcony room",
+      "description": "22 m² · 2 guests",
+      "price": "from 300 PLN",
+      "priceUnit": "per night",
+      "href": "/rooms/",
+      "image": {
+        "src": "/images/demo/room-balcony.webp",
+        "alt": "Bed beside an open mountain-view balcony",
+        "placeholder": "Bed beside an open mountain-view balcony"
+      }
+    },
+    {
+      "title": "Attic room",
+      "description": "19 m² · 2 guests",
+      "price": "from 270 PLN",
+      "priceUnit": "per night",
+      "href": "/rooms/",
+      "image": {
+        "src": "/images/demo/room-attic.webp",
+        "alt": "Bed beneath a sloping timber ceiling",
+        "placeholder": "Bed beneath a sloping timber ceiling"
+      }
+    },
+    {
+      "title": "Suite",
+      "description": "32 m² · 2 guests",
+      "price": "from 420 PLN",
+      "priceUnit": "per night",
+      "href": "/rooms/",
+      "image": {
+        "src": "/images/demo/room-suite.webp",
+        "alt": "Suite with a bed and sitting area",
+        "placeholder": "Suite with a bed and sitting area"
+      }
+    }
+  ]
+}

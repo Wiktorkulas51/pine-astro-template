@@ -1,0 +1,18 @@
+{
+  "title": "From enquiry to arrival",
+  "description": "Let us find the right dates and room.",
+  "steps": [
+    {
+      "title": "Choose dates",
+      "description": "Tell us your dates and number of guests."
+    },
+    {
+      "title": "See the price",
+      "description": "We will confirm availability and the total price."
+    },
+    {
+      "title": "Come to the mountains",
+      "description": "We look forward to welcoming you in Karpacz."
+    }
+  ]
+}

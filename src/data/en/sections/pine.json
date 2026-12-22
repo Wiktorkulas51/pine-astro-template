@@ -1,0 +1,109 @@
+{
+  "breakfast": {
+    "title": "Breakfast before the trail",
+    "hours": "8:00 to 10:00",
+    "description": "Fresh bread, cheeses and preserves. Tell us about dietary needs before arrival.",
+    "images": [
+      {
+        "src": "/images/demo/breakfast.webp",
+        "alt": "Bread, cheeses and preserves on a table"
+      },
+      {
+        "src": "/images/demo/dining-room.webp",
+        "alt": "Woman setting a table in the dining room"
+      },
+      {
+        "src": "/images/demo/kitchen.webp",
+        "alt": "Woman preparing breakfast in the kitchen"
+      }
+    ]
+  },
+  "seasons": [
+    {
+      "name": "Summer",
+      "images": [
+        {
+          "src": "/images/demo/summer-meadow.webp",
+          "alt": "Hikers on a mountain path through meadows"
+        },
+        {
+          "src": "/images/demo/summer-stream.webp",
+          "alt": "Stream among rocks and trees"
+        }
+      ]
+    },
+    {
+      "name": "Winter",
+      "images": [
+        {
+          "src": "/images/demo/winter-trail.webp",
+          "alt": "Hikers on a snowy forest trail"
+        },
+        {
+          "src": "/images/demo/winter-ski.webp",
+          "alt": "Skiers on a slope with a mountain view"
+        }
+      ]
+    }
+  ],
+  "trails": [
+    {
+      "name": "Śnieżka",
+      "image": {
+        "src": "/images/demo/trail-sniezka.webp",
+        "alt": "Hikers on a stone path towards a summit"
+      }
+    },
+    {
+      "name": "Forest trail",
+      "image": {
+        "src": "/images/demo/trail-forest.webp",
+        "alt": "Forest path among spruce trees"
+      }
+    },
+    {
+      "name": "Dwarf pine trail",
+      "image": {
+        "src": "/images/demo/trail-pines.webp",
+        "alt": "Mountain path among dwarf pines"
+      }
+    },
+    {
+      "name": "Karkonosze panorama",
+      "image": {
+        "src": "/images/demo/trail-ridge.webp",
+        "alt": "View of a mountain ridge"
+      }
+    }
+  ],
+  "hosts": {
+    "src": "/images/demo/hosts.webp",
+    "alt": "Hosts at the guesthouse entrance"
+  },
+  "stayRules": {
+    "checkIn": "15:00 to 20:00",
+    "checkOut": "11:00",
+    "parking": "On-site parking",
+    "pets": "Pets by prior arrangement"
+  },
+  "booking": {
+    "currency": "PLN",
+    "breakfastIncluded": true,
+    "minimumNights": 2,
+    "seasonRates": [
+      {
+        "name": "Summer and winter",
+        "from": "2027-06-01",
+        "to": "2027-08-31",
+        "multiplier": 1.2
+      },
+      {
+        "name": "Winter",
+        "from": "2027-12-01",
+        "to": "2028-02-29",
+        "multiplier": 1.2
+      }
+    ],
+    "occupiedDates": []
+  }
+}

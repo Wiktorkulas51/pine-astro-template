@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Pokój dwuosobowy | Pine Pensjonat Karpacz",
+    "description": "Cichy pokój dwuosobowy 18 m² w drewnianym pensjonacie w Karpaczu, z prywatną łazienką, widokiem na las i śniadaniem w cenie."
+  },
+  "label": "Pokój dwuosobowy",
+  "heroImage": {
+    "src": "/images/demo/room-double.webp",
+    "alt": "Drewniane łóżko małżeńskie w pokoju z widokiem na las",
+    "note": "18 m²"
+  },
+  "tagline": "Pokój dwuosobowy",
+  "title": "Pokój dwuosobowy",
+  "lead": "Cichy pokój dla dwojga z drewnianym łóżkiem małżeńskim i oknem na las nad Karpaczem.",
+  "sections": [
+    {
+      "heading": "Przestrzeń",
+      "body": "18 m² dla dwóch osób: łóżko małżeńskie, stolik przy oknie i szafa, w której zmieści się sprzęt na szlak."
+    },
+    {
+      "heading": "Wyposażenie",
+      "body": "Prywatna łazienka z prysznicem, ręczniki, Wi-Fi, czajnik z herbatą i kawą oraz podgrzewany wieszak na mokre kurtki."
+    },
+    {
+      "heading": "Cena",
+      "body": "Od 240 zł za noc dla dwóch osób, ze śniadaniem. Minimalny pobyt to dwie noce."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pobyt",
+    "href": "/contact/"
+  }
+}

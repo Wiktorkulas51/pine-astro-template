@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Pokoje w Karpaczu | Pine Pensjonat",
+    "description": "Kameralny pensjonat w Karpaczu, sześć pokoi i śniadania przed wyjściem na szlak."
+  },
+  "label": "Pokoje",
+  "heroImage": {
+    "src": "/images/demo/room-suite.webp",
+    "alt": "Drewniane łóżko w pokoju z widokiem na góry"
+  },
+  "tagline": "Pokoje",
+  "title": "Wybierz miejsce dla siebie",
+  "lead": "Kameralny pensjonat w Karpaczu, sześć pokoi i śniadania przed wyjściem na szlak.",
+  "sections": [
+    {
+      "heading": "Pokój dwuosobowy",
+      "body": "18 m², 2 osoby, od 240 zł/noc."
+    },
+    {
+      "heading": "Pokój rodzinny",
+      "body": "28 m², 3 osoby, od 390 zł/noc."
+    },
+    {
+      "heading": "Pokój twin",
+      "body": "20 m², 2 osoby, od 260 zł/noc."
+    },
+    {
+      "heading": "Pokój z balkonem",
+      "body": "22 m², 2 osoby, od 300 zł/noc."
+    },
+    {
+      "heading": "Pokój na poddaszu",
+      "body": "19 m², 2 osoby, od 270 zł/noc."
+    },
+    {
+      "heading": "Apartament",
+      "body": "32 m², 2 osoby, od 420 zł/noc."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pobyt",
+    "href": "/contact/"
+  }
+}

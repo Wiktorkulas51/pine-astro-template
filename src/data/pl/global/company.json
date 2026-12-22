@@ -1,0 +1,23 @@
+{
+  "fullName": "Pine Pensjonat",
+  "name": "Pine Pensjonat",
+  "branding": {
+    "icon": "tree-evergreen",
+    "font": "Oswald",
+    "tagline": "Zatrzymaj się bliżej gór",
+    "logoImage": "/assets/brand/logo.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Zatrzymaj się bliżej gór",
+  "email": "kontakt@pinepensjonat.pl",
+  "phone": "+48 500 123 456",
+  "address": "ul. Leśna 12",
+  "zipCode": "58-540",
+  "city": "Karpacz",
+  "hours": "Codziennie, 8:00 do 20:00",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "linkedin": "https://linkedin.com/"
+  }
+}

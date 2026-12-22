@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Rooms in Karpacz | Pine Pensjonat",
+    "description": "Six wooden rooms in Karpacz, from a twin room to a suite, each with a private bathroom and breakfast included. Prices per night from 240 PLN."
+  },
+  "label": "Rooms",
+  "heroImage": {
+    "src": "/images/demo/room-suite.webp",
+    "alt": "Suite with a bed and a sitting area under wooden beams"
+  },
+  "tagline": "Rooms",
+  "title": "Choose your place to stay",
+  "lead": "Six wooden rooms, each with a private bathroom and breakfast included. Prices are per night for the whole room.",
+  "sections": [
+    {
+      "heading": "Double room",
+      "body": "18 m², 2 guests. A wooden double bed and a window facing the forest. From 240 PLN per night."
+    },
+    {
+      "heading": "Family room",
+      "body": "28 m², 3 guests. A double bed and a sofa bed for a child. From 390 PLN per night."
+    },
+    {
+      "heading": "Twin room",
+      "body": "20 m², 2 guests. Two single beds and a view of the ridge. From 260 PLN per night."
+    },
+    {
+      "heading": "Balcony room",
+      "body": "22 m², 2 guests. A double bed and a balcony facing Śnieżka. From 300 PLN per night."
+    },
+    {
+      "heading": "Attic room",
+      "body": "19 m², 2 guests. A double bed under the wooden roof beams. From 270 PLN per night."
+    },
+    {
+      "heading": "Suite",
+      "body": "32 m², 2 guests. A bedroom with a sitting area by the window. From 420 PLN per night."
+    }
+  ],
+  "cta": {
+    "label": "Enquire about your stay",
+    "href": "/contact/"
+  }
+}

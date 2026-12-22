@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Trails around Karpacz | Pine Pensjonat",
+    "description": "Trails, waterfalls and winter slopes within walking distance of Pine in Karpacz, from Wang Temple to a full day on Śnieżka."
+  },
+  "label": "The area",
+  "heroImage": {
+    "src": "/images/demo/trail-ridge.webp",
+    "alt": "Walking path along the Karkonosze ridge"
+  },
+  "tagline": "Karkonosze",
+  "title": "Mountains all year round",
+  "lead": "Trails, forests and winter slopes within walking distance of the house.",
+  "sections": [
+    {
+      "heading": "Summer",
+      "body": "Meadows on the ridge, the Wild Waterfall on the Łomnica and long evenings on the terrace. Most walks start at our gate, so the car can stay parked for the whole stay.",
+      "image": {
+        "src": "/images/demo/summer-meadow.webp",
+        "alt": "Hikers on a mountain path through summer meadows"
+      }
+    },
+    {
+      "heading": "Winter",
+      "body": "The Kopa slopes are 600 m away and snowy forest trails start above Karpacz. Back at Pine, boots and gloves dry overnight in a warm room.",
+      "image": {
+        "src": "/images/demo/winter-ski.webp",
+        "alt": "Skiers on a slope with a view of the Karkonosze"
+      }
+    },
+    {
+      "heading": "Trails",
+      "body": "Four marked routes start within a few minutes of the house, from a short walk to Wang Temple to a full day on Śnieżka. We check the forecast with you each evening.",
+      "image": {
+        "src": "/images/demo/trail-sniezka.webp",
+        "alt": "Hikers on a stone path towards Śnieżka"
+      }
+    }
+  ],
+  "cta": {
+    "label": "Enquire about your stay",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,69 @@
+/* Pine brand layer: Oswald reads like trail signage, so headings run at 500 and the PTTK
+   trail mark (white, colour, white) is the one recurring detail across the page. */
+@layer components {
+  .ui-type-heading-section-xl,
+  .ui-type-section-title,
+  .ui-type-heading-section-lg,
+  .ui-type-section-subtitle,
+  .ui-type-heading-feature-md,
+  .ui-type-feature-title,
+  .ui-type-heading-hero {
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .ui-type-section-title {
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .ui-nav-bar-link {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .ui-nav-bar-link::after {
+    height: 4px;
+    background: linear-gradient(
+      to bottom,
+      var(--color-trail-white) 0 33%,
+      var(--color-trail-red) 33% 67%,
+      var(--color-trail-white) 67%
+    );
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-brand-dark) 12%, transparent);
+  }
+
+  .trail-mark {
+    --trail-color: var(--color-trail-red);
+    display: inline-block;
+    flex: none;
+    width: 1.5rem;
+    height: 1.05rem;
+    border-radius: 2px;
+    background: linear-gradient(
+      to bottom,
+      var(--color-trail-white) 0 33%,
+      var(--trail-color) 33% 67%,
+      var(--color-trail-white) 67%
+    );
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-brand-dark) 18%, transparent);
+  }
+  .trail-mark--red { --trail-color: var(--color-trail-red); }
+  .trail-mark--blue { --trail-color: var(--color-trail-blue); }
+  .trail-mark--green { --trail-color: var(--color-trail-green); }
+  .trail-mark--yellow { --trail-color: var(--color-trail-yellow); }
+  .trail-mark--black { --trail-color: var(--color-trail-black); }
+
+  /* Wide banners crop portrait photos hard, so a page can move the focus (PageHero image.position),
+     e.g. up to keep the hosts' faces in frame. */
+  .page-hero__backdrop > img { object-position: var(--page-hero-image-position, center); }
+
+  .ui-rating-stars { --ui-rating-color: var(--color-trail-yellow); }
+
+  ::selection {
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
+  }
+}

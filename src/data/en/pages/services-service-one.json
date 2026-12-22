@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Double room | Pine Pensjonat Karpacz",
+    "description": "A quiet 18 m² double room for two in a wooden guesthouse in Karpacz, with a private bathroom, forest views and breakfast included."
+  },
+  "label": "Double room",
+  "heroImage": {
+    "src": "/images/demo/room-double.webp",
+    "alt": "Wooden double bed in a room with a view of the forest",
+    "note": "18 m²"
+  },
+  "tagline": "Double room",
+  "title": "Double room",
+  "lead": "A quiet room for two with a wooden double bed and a window facing the forest above Karpacz.",
+  "sections": [
+    {
+      "heading": "Space",
+      "body": "18 m² for two guests, with a double bed, a small table by the window and a wardrobe with room for walking gear."
+    },
+    {
+      "heading": "Amenities",
+      "body": "Private bathroom with a shower, towels, Wi-Fi, a kettle with tea and coffee and a heated rack for wet jackets."
+    },
+    {
+      "heading": "Price",
+      "body": "From 240 PLN per night for two, breakfast included. The minimum stay is two nights."
+    }
+  ],
+  "cta": {
+    "label": "Enquire about your stay",
+    "href": "/contact/"
+  }
+}

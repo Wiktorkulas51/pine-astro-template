@@ -1,0 +1,23 @@
+{
+  "title": "Two hosts, six rooms, one breakfast table",
+  "description": "Ewa and Tomasz run Pine themselves. They will tell you which trail suits the weather, where to park in winter and what is worth tasting in Karpacz.",
+  "image": {
+    "alt": "Hosts standing at the guesthouse entrance",
+    "placeholder": "Hosts at the entrance",
+    "src": "/images/demo/hosts.webp"
+  },
+  "stats": [
+    {
+      "value": "6",
+      "label": "rooms with mountain views"
+    },
+    {
+      "value": "8:00",
+      "label": "breakfast from local producers"
+    },
+    {
+      "value": "15 min",
+      "label": "walk to Wang Temple"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "About Pine Pensjonat",
+    "description": "A small guesthouse in Karpacz, six rooms and breakfast before a day on the trail."
+  },
+  "label": "About",
+  "heroImage": {
+    "src": "/images/demo/hosts.webp",
+    "alt": "Ewa and Tomasz at the entrance to Pine",
+    "note": "12 years in business"
+  },
+  "tagline": "About us",
+  "title": "Hosts with a love of the mountains",
+  "lead": "A small guesthouse in Karpacz, six rooms and breakfast before a day on the trail.",
+  "sections": [
+    {
+      "heading": "Our home",
+      "body": "Pine is a wooden house on Leśna Street that Ewa and Tomasz turned into a guesthouse twelve years ago. It has six rooms on purpose: by the second morning we know every guest by name."
+    },
+    {
+      "heading": "Close to the mountains",
+      "body": "The red trail to Śnieżka starts at our gate, Wang Temple is a 15 minute walk and the Kopa chairlift is 600 m away. Ask us in the evening and we will suggest a route for the next day's weather."
+    },
+    {
+      "heading": "Good mornings",
+      "body": "Breakfast is served from 8:00 to 10:00 at one long table, with bread from a Karpacz bakery, cheese from local farms and our own jams. Tell us about a diet when you book. On early hiking days we pack sandwiches for the trail."
+    }
+  ],
+  "cta": {
+    "label": "Enquire about your stay",
+    "href": "/contact/"
+  }
+}

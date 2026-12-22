@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Kontakt | Pine Pensjonat Karpacz",
+    "description": "Podaj termin i liczbę gości. Odpowiemy z informacją o dostępności."
+  },
+  "label": "Kontakt",
+  "heroImage": {
+    "src": "/images/demo/hero.webp",
+    "alt": "Pensjonat w górach"
+  },
+  "contactCard": {
+    "title": "Porozmawiaj z nami",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "hours": "Godziny otwarcia",
+    "address": "Adres"
+  },
+  "tagline": "Kontakt",
+  "title": "Zaplanuj pobyt w Karpaczu",
+  "lead": "Podaj termin i liczbę gości. Odpowiemy z informacją o dostępności.",
+  "sections": [
+    {
+      "heading": "Co podać",
+      "body": "Daty przyjazdu i wyjazdu, liczbę gości i wybrany pokój. Napisz o diecie albo późnym przyjeździe, a wszystko przygotujemy."
+    },
+    {
+      "heading": "Dojazd",
+      "body": "Pine stoi przy ulicy Leśnej w Karpaczu, 720 m n.p.m., z bezpłatnym parkingiem dla gości. Zameldowanie od 15:00, wymeldowanie do 11:00."
+    }
+  ]
+}

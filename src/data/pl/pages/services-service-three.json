@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Pokój twin | Pine Pensjonat Karpacz",
+    "description": "Pokój twin 20 m² w Karpaczu z dwoma osobnymi łóżkami, widokiem na grzbiet, prywatną łazienką i śniadaniem w cenie."
+  },
+  "label": "Pokój twin",
+  "heroImage": {
+    "src": "/images/demo/room-twin.webp",
+    "alt": "Dwa osobne łóżka w drewnianym pokoju",
+    "note": "20 m²"
+  },
+  "tagline": "Pokój twin",
+  "title": "Pokój twin",
+  "lead": "Dwa osobne łóżka dla znajomych, którzy dzielą pokój, ale nie łóżko.",
+  "sections": [
+    {
+      "heading": "Przestrzeń",
+      "body": "20 m² dla dwóch osób: dwa pojedyncze łóżka, dwie szafki nocne i widok na grzbiet Karkonoszy."
+    },
+    {
+      "heading": "Wyposażenie",
+      "body": "Prywatna łazienka z prysznicem, ręczniki, Wi-Fi i podgrzewany wieszak na buty i rękawice po dniu na stoku."
+    },
+    {
+      "heading": "Cena",
+      "body": "Od 260 zł za noc dla dwóch osób, ze śniadaniem. Minimalny pobyt to dwie noce."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pobyt",
+    "href": "/contact/"
+  }
+}

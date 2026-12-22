@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Szlaki wokół Karpacza | Pine Pensjonat",
+    "description": "Szlaki, wodospady i zimowe stoki w zasięgu spaceru od Pine w Karpaczu, od Świątyni Wang po cały dzień na Śnieżce."
+  },
+  "label": "Okolica",
+  "heroImage": {
+    "src": "/images/demo/trail-ridge.webp",
+    "alt": "Ścieżka wzdłuż grzbietu Karkonoszy"
+  },
+  "tagline": "Karkonosze",
+  "title": "Góry przez cały rok",
+  "lead": "Szlaki, lasy i zimowe stoki w zasięgu spaceru od domu.",
+  "sections": [
+    {
+      "heading": "Latem",
+      "body": "Łąki na grzbiecie, Dziki Wodospad na Łomnicy i długie wieczory na tarasie. Większość tras zaczyna się przy furtce, więc samochód może stać na parkingu przez cały pobyt.",
+      "image": {
+        "src": "/images/demo/summer-meadow.webp",
+        "alt": "Turyści na górskiej ścieżce wśród letnich łąk"
+      }
+    },
+    {
+      "heading": "Zimą",
+      "body": "Stoki na Kopie są 600 m od domu, a zaśnieżone leśne szlaki zaczynają się nad Karpaczem. W Pine buty i rękawice schną przez noc w ciepłej suszarni.",
+      "image": {
+        "src": "/images/demo/winter-ski.webp",
+        "alt": "Narciarze na stoku z widokiem na Karkonosze"
+      }
+    },
+    {
+      "heading": "Szlaki",
+      "body": "Cztery oznakowane trasy zaczynają się kilka minut od domu, od krótkiego spaceru do Świątyni Wang po cały dzień na Śnieżce. Co wieczór sprawdzamy z gośćmi prognozę.",
+      "image": {
+        "src": "/images/demo/trail-sniezka.webp",
+        "alt": "Turyści na kamiennej ścieżce w stronę Śnieżki"
+      }
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o pobyt",
+    "href": "/contact/"
+  }
+}

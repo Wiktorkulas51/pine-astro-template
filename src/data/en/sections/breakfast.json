@@ -1,0 +1,36 @@
+{
+  "title": "Mornings start at the table",
+  "description": "Breakfast is served at one long table in the dining room, so guests swap trail tips over coffee. Ewa bakes on Sundays and Tomasz knows every farm that supplies the cheese.",
+  "hoursLabel": "Breakfast",
+  "hours": "8:00 to 10:00",
+  "menuLabel": "On the table",
+  "menu": [
+    { "name": "Bread", "detail": "from a bakery in Karpacz, still warm at eight" },
+    { "name": "Cheese", "detail": "goat cheese and fresh curd cheese from farms in the foothills" },
+    { "name": "Eggs", "detail": "fried, scrambled or soft boiled, as you like them" },
+    { "name": "Preserves", "detail": "our own blueberry and rosehip jam" },
+    { "name": "Trail pack", "detail": "sandwiches and a flask of tea for early starts" }
+  ],
+  "dietNote": "Vegetarian, vegan, gluten-free or lactose-free? Tell us when you book and we will plan your breakfast around it.",
+  "cta": {
+    "label": "Tell us about your diet",
+    "href": "/contact/"
+  },
+  "images": [
+    {
+      "src": "/images/demo/breakfast.webp",
+      "alt": "Bread, cheese and preserves on a breakfast table",
+      "placeholder": "Breakfast table"
+    },
+    {
+      "src": "/images/demo/dining-room.webp",
+      "alt": "Setting the long table in the dining room",
+      "placeholder": "Dining room"
+    },
+    {
+      "src": "/images/demo/kitchen.webp",
+      "alt": "Preparing breakfast in the kitchen",
+      "placeholder": "Kitchen"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "about": "A wooden guesthouse with six rooms in Karpacz, a 15 minute walk from Wang Temple. Breakfast from local producers and the red trail to Śnieżka starts at our gate.",
+  "contactTitle": "Contact",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Quick links and documents",
+    "legalDocs": "Legal documents"
+  },
+  "columns": [
+    {
+      "title": "Rooms",
+      "links": [
+        {
+          "label": "Double room",
+          "href": "/rooms/double-room/"
+        },
+        {
+          "label": "Family room",
+          "href": "/rooms/family-room/"
+        },
+        {
+          "label": "Twin room",
+          "href": "/rooms/twin-room/"
+        }
+      ]
+    },
+    {
+      "title": "Pine Pensjonat",
+      "links": [
+        {
+          "label": "About us",
+          "href": "/about/"
+        },
+        {
+          "label": "The area",
+          "href": "/area/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/terms/"
+    },
+    {
+      "label": "Cookies",
+      "href": "/cookies/"
+    }
+  ],
+  "newsletter": {
+    "title": "Stay in touch",
+    "description": "Short news from us, a few times a year. No spam.",
+    "placeholder": "Your email address",
+    "consent": "I agree to the privacy policy."
+  },
+  "promo": {
+    "tagline": "Karpacz, Karkonosze",
+    "title": "Plan your stay",
+    "description": "Ask about availability and the price of your stay.",
+    "ctaLabel": "Enquire about your stay",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/demo/hero.webp",
+    "imageAlt": "Wooden guesthouse in the mountains"
+  }
+}

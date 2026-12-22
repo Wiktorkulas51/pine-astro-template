@@ -1,0 +1,24 @@
+{
+  "title": "Guest stories",
+  "rating": {
+    "score": "9.6",
+    "label": "guest rating"
+  },
+  "items": [
+    {
+      "quote": "We left for Śnieżka at seven with sandwiches packed by Ewa. The red trail really starts at the gate, and after the walk the room was warm and completely quiet.",
+      "author": "Anna",
+      "role": "February, couple"
+    },
+    {
+      "quote": "The children still talk about the breakfast table and the waterfall walk. Tomasz drew us a route that was easy enough for a six year old.",
+      "author": "Marek",
+      "role": "July, family"
+    },
+    {
+      "quote": "A warm welcome, a dry room for our ski boots and a host who knew which lift was open. A comfortable base for the weekend.",
+      "author": "Kasia",
+      "role": "January, friends"
+    }
+  ]
+}

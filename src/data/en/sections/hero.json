@@ -1,0 +1,58 @@
+{
+  "title": "Wake up below Śnieżka",
+  "description": "Six wooden rooms in Karpacz, breakfast from 8:00 and the red trail starting right at our gate.",
+  "primaryCta": {
+    "label": "Check availability",
+    "href": "/#availability"
+  },
+  "secondaryCta": {
+    "label": "See the rooms",
+    "href": "/rooms/"
+  },
+  "rating": {
+    "score": "9.6",
+    "label": "guest rating"
+  },
+  "image": {
+    "alt": "Wooden guesthouse in Karpacz with Śnieżka in the background",
+    "placeholder": "Wooden guesthouse with a view of Śnieżka",
+    "src": "/images/demo/hero.webp"
+  },
+  "imageNote": "Karpacz, 720 m above sea level",
+  "signs": [
+    {
+      "destination": "Śnieżka",
+      "time": "3 h 10 min",
+      "trail": "red"
+    },
+    {
+      "destination": "Wang Temple",
+      "time": "15 min",
+      "trail": "blue"
+    },
+    {
+      "destination": "Wild Waterfall",
+      "time": "25 min",
+      "trail": "yellow"
+    },
+    {
+      "destination": "Kopa chairlift",
+      "time": "600 m",
+      "trail": "green"
+    }
+  ],
+  "booking": {
+    "arrival": "Arrival",
+    "departure": "Departure",
+    "guests": "Guests",
+    "guestOptions": [
+      "1 guest",
+      "2 guests",
+      "3 guests",
+      "4 guests",
+      "5 guests",
+      "6 guests"
+    ],
+    "note": "Minimum 2 nights, breakfast included"
+  }
+}

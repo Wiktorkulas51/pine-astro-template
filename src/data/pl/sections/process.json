@@ -1,0 +1,18 @@
+{
+  "title": "Od zapytania do przyjazdu",
+  "description": "Ustalmy dogodny termin i pokój.",
+  "steps": [
+    {
+      "title": "Wybierz termin",
+      "description": "Podaj daty i liczbę gości."
+    },
+    {
+      "title": "Poznaj cenę",
+      "description": "Potwierdzimy dostępność i koszt pobytu."
+    },
+    {
+      "title": "Przyjedź w góry",
+      "description": "Czekamy na Ciebie w Karpaczu."
+    }
+  ]
+}

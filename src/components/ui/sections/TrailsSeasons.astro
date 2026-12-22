@@ -1,0 +1,197 @@
+---
+// Why: guests book a mountain stay for what is outside the door, and that changes with the season.
+// The switch swaps the photos and the note, while the trail list stays as practical, always-true data.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { trails } = getContent(getLocale(Astro));
+---
+
+<Section class="trails-seasons">
+  <Container>
+    <div class="trails-seasons__intro">
+      <Heading level={2} variant="section-title">{trails.title}</Heading>
+      <Text variant="lead" class="ui-text-on-light-subtle">{trails.description}</Text>
+    </div>
+
+    <div class="trails-seasons__grid">
+      <div class="trails-seasons__season" data-season-switch>
+        <div class="trails-seasons__tabs" role="group" aria-label={trails.seasonsLabel}>
+          {trails.seasons.map((season, index) => (
+            <button type="button" class="trails-seasons__tab" aria-pressed={index === 0 ? 'true' : 'false'} data-season-tab={index}>
+              {season.name}
+            </button>
+          ))}
+        </div>
+        {trails.seasons.map((season, index) => (
+          <div class="trails-seasons__panel" data-season-panel={index} hidden={index !== 0}>
+            <div class="trails-seasons__photos">
+              {season.images.map((image) => (
+                <ImageSlot class="trails-seasons__photo" {...image} />
+              ))}
+            </div>
+            <Text variant="body" class="trails-seasons__note">{season.note}</Text>
+          </div>
+        ))}
+      </div>
+
+      <ul class="trails-seasons__list">
+        {trails.trails.map((trail) => (
+          <li class="trails-seasons__trail">
+            <span class:list={['trail-mark', `trail-mark--${trail.trail}`]} aria-hidden="true"></span>
+            <Heading level={3} variant="feature-title" class="trails-seasons__name">{trail.name}</Heading>
+            <dl class="trails-seasons__facts">
+              <div><dt>{trails.labels.time}</dt><dd>{trail.time}</dd></div>
+              <div><dt>{trails.labels.distance}</dt><dd>{trail.distance}</dd></div>
+              <div><dt>{trails.labels.level}</dt><dd>{trail.level}</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</Section>
+
+<script>
+  const initSeasonSwitch = () => {
+    document.querySelectorAll<HTMLElement>('[data-season-switch]').forEach((root) => {
+      const tabs = root.querySelectorAll<HTMLButtonElement>('[data-season-tab]');
+      const panels = root.querySelectorAll<HTMLElement>('[data-season-panel]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const active = tab.dataset.seasonTab;
+          tabs.forEach((item) => item.setAttribute('aria-pressed', String(item === tab)));
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.seasonPanel !== active;
+          });
+        });
+      });
+    });
+  };
+  // ClientRouter swaps the page body, so listeners are attached again after every navigation.
+  document.addEventListener('astro:page-load', initSeasonSwitch);
+</script>
+
+<style is:global>
+  .trails-seasons__intro {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+  .trails-seasons__grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .trails-seasons__tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    padding: 0.3rem;
+    border-radius: var(--ui-radius-md);
+    background: var(--color-surface-container);
+  }
+  .trails-seasons__tab {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: var(--ui-radius-base);
+    background: transparent;
+    color: var(--ui-text-on-light);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 250ms cubic-bezier(0.16, 1, 0.3, 1), color 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .trails-seasons__tab:hover { background: color-mix(in oklab, var(--color-brand-primary) 10%, transparent); }
+  .trails-seasons__tab[aria-pressed='true'] {
+    background: var(--color-brand-primary);
+    color: var(--color-on-primary);
+  }
+  .trails-seasons__tab:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+  .trails-seasons__photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .trails-seasons__photo {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--ui-radius-lg);
+  }
+  .trails-seasons__photos > .trails-seasons__photo:last-child { margin-top: 2.5rem; }
+  .trails-seasons__note {
+    max-width: 36ch;
+    margin-top: 1rem;
+  }
+  .trails-seasons__list {
+    display: grid;
+    align-self: start;
+    margin: 0;
+    padding: 0.5rem clamp(1rem, 0.5rem + 2vw, 2rem);
+    border-radius: var(--ui-radius-xl);
+    background: var(--color-surface);
+    list-style: none;
+  }
+  .trails-seasons__trail {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 1.5rem 0;
+  }
+  .trails-seasons__trail + .trails-seasons__trail { border-top: 1px solid var(--color-outline-variant); }
+  /* Pointing at a route rings its trail mark in the trail colour and nudges the name forward, so the
+     chosen route stands out from the list. Hover only (DESIGN_RULES: no reveal). */
+  .trails-seasons__trail .trail-mark {
+    transition: box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .trails-seasons__name {
+    transition: translate 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .trails-seasons__trail:hover .trail-mark {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-brand-dark) 18%, transparent), 0 0 0 0.35rem color-mix(in oklab, var(--trail-color) 30%, transparent);
+  }
+  .trails-seasons__trail:hover .trails-seasons__name {
+    translate: 0.35rem 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trails-seasons__trail .trail-mark,
+    .trails-seasons__name { transition: none; }
+    .trails-seasons__trail:hover .trails-seasons__name { translate: none; }
+  }
+  .trails-seasons__name { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); line-height: 1.15; }
+  .trails-seasons__facts {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+  .trails-seasons__facts dt {
+    font-size: 0.8125rem;
+    color: var(--color-on-surface-variant);
+  }
+  .trails-seasons__facts dd {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  @media (min-width: 64rem) {
+    .trails-seasons__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(2rem, 1rem + 3vw, 4.5rem);
+    }
+    .trails-seasons__facts { grid-column: 2; }
+  }
+</style>

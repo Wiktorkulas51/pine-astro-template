@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Twin room | Pine Pensjonat Karpacz",
+    "description": "A 20 m² twin room in Karpacz with two single beds, a view of the ridge, a private bathroom and breakfast included."
+  },
+  "label": "Twin room",
+  "heroImage": {
+    "src": "/images/demo/room-twin.webp",
+    "alt": "Two single beds in a wooden room",
+    "note": "20 m²"
+  },
+  "tagline": "Twin room",
+  "title": "Twin room",
+  "lead": "Two single beds for friends who share a room but not a bed.",
+  "sections": [
+    {
+      "heading": "Space",
+      "body": "20 m² for two guests, with two single beds, a bedside table each and a view of the ridge."
+    },
+    {
+      "heading": "Amenities",
+      "body": "Private bathroom with a shower, towels, Wi-Fi and a heated rack for boots and gloves after a day on the slopes."
+    },
+    {
+      "heading": "Price",
+      "body": "From 260 PLN per night for two, breakfast included. The minimum stay is two nights."
+    }
+  ],
+  "cta": {
+    "label": "Enquire about your stay",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Poranek zaczyna się przy stole",
+  "description": "Śniadanie podajemy przy jednym długim stole w jadalni, więc goście wymieniają się radami o szlakach przy kawie. Ewa piecze w niedziele, a Tomasz zna każde gospodarstwo, od którego bierzemy sery.",
+  "hoursLabel": "Śniadanie",
+  "hours": "8:00 do 10:00",
+  "menuLabel": "Na stole",
+  "menu": [
+    { "name": "Pieczywo", "detail": "z piekarni w Karpaczu, o ósmej jeszcze ciepłe" },
+    { "name": "Sery", "detail": "kozi ser i twaróg z gospodarstw u podnóża Karkonoszy" },
+    { "name": "Jajka", "detail": "sadzone, jajecznica albo na miękko, jak lubisz" },
+    { "name": "Przetwory", "detail": "nasze dżemy z jagód i dzikiej róży" },
+    { "name": "Prowiant na szlak", "detail": "kanapki i termos herbaty przy wczesnym wyjściu" }
+  ],
+  "dietNote": "Jesteś na diecie wegetariańskiej, wegańskiej, bezglutenowej lub bez laktozy? Napisz przy rezerwacji, a przygotujemy śniadanie dla Ciebie.",
+  "cta": {
+    "label": "Napisz o swojej diecie",
+    "href": "/contact/"
+  },
+  "images": [
+    {
+      "src": "/images/demo/breakfast.webp",
+      "alt": "Pieczywo, sery i przetwory na stole śniadaniowym",
+      "placeholder": "Stół śniadaniowy"
+    },
+    {
+      "src": "/images/demo/dining-room.webp",
+      "alt": "Nakrywanie długiego stołu w jadalni",
+      "placeholder": "Jadalnia"
+    },
+    {
+      "src": "/images/demo/kitchen.webp",
+      "alt": "Przygotowanie śniadania w kuchni",
+      "placeholder": "Kuchnia"
+    }
+  ]
+}
